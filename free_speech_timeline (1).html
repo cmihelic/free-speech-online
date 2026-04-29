@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Speech Online — Case Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C800;
+    --yellow-dark: #D9A800;
+    --purple: #6B6FE6;
+    --purple-dark: #4E52C8;
+    --pink: #E8547A;
+    --pink-light: #FAD0DA;
+    --black: #1A1A2E;
+    --white: #FFFFFF;
+    --offwhite: #FFFDF0;
+    --gray: #F0EFE5;
+    --border: 3px solid var(--black);
+    --shadow: 4px 4px 0px var(--black);
+    --shadow-lg: 6px 6px 0px var(--black);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  nav {
+    background: var(--yellow);
+    border-bottom: var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .nav-links a { color: var(--black); text-decoration: none; }
+  .nav-links a:hover { text-decoration: underline; }
+
+  header {
+    background: var(--purple);
+    border-bottom: var(--border);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -20px;
+    width: 130px; height: 130px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: 50px;
+    width: 90px; height: 90px;
+    background: var(--pink);
+    border-radius: 50%;
+    opacity: 0.45;
+  }
+
+  header h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 3.4rem;
+    color: var(--white);
+    line-height: 1;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 span { color: var(--yellow); }
+
+  header p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin: 0.75rem auto 0;
+    max-width: 500px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .filter-wrap {
+    background: var(--white);
+    border-bottom: var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .filter-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--black);
+  }
+
+  .filter-btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 14px;
+    border: 2.5px solid var(--black);
+    border-radius: 6px;
+    background: var(--white);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--black);
+    transition: transform 0.1s, box-shadow 0.1s;
+    color: var(--black);
+  }
+
+  .filter-btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--black); }
+  .filter-btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--black); }
+  .filter-btn.active { color: var(--white); }
+  .filter-btn[data-cat="all"].active         { background: var(--black); }
+  .filter-btn[data-cat="free-speech"].active  { background: var(--purple); }
+  .filter-btn[data-cat="hate-speech"].active  { background: var(--pink); }
+  .filter-btn[data-cat="true-threats"].active { background: #D4700A; }
+  .filter-btn[data-cat="section-230"].active  { background: #2196a8; }
+  .filter-btn[data-cat="platforms"].active    { background: #1a8848; }
+
+  .hint {
+    width: 100%;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  .timeline-outer {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+    position: relative;
+  }
+
+  .tl-spine {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 4px;
+    background: var(--black);
+    transform: translateX(-50%);
+  }
+
+  .era {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin: 0.5rem 0 2rem;
+  }
+
+  .era-inner {
+    display: inline-block;
+    background: var(--yellow);
+    border: var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 5px 18px;
+    color: var(--black);
+  }
+
+  .tl-entry {
+    display: grid;
+    grid-template-columns: 1fr 56px 1fr;
+    margin-bottom: 2rem;
+    align-items: start;
+    transition: opacity 0.2s;
+  }
+
+  .tl-entry.hidden { display: none; }
+
+  .tl-entry:nth-child(odd)  .tl-card  { grid-column: 1; grid-row: 1; }
+  .tl-entry:nth-child(odd)  .tl-dot   { grid-column: 2; grid-row: 1; }
+  .tl-entry:nth-child(odd)  .tl-blank { grid-column: 3; grid-row: 1; }
+  .tl-entry:nth-child(even) .tl-blank { grid-column: 1; grid-row: 1; }
+  .tl-entry:nth-child(even) .tl-dot   { grid-column: 2; grid-row: 1; }
+  .tl-entry:nth-child(even) .tl-card  { grid-column: 3; grid-row: 1; }
+
+  .tl-blank { min-height: 1px; }
+
+  .tl-dot {
+    display: flex;
+    justify-content: center;
+    padding-top: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .dot-ring {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--black);
+    background: var(--yellow);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .tl-entry.open .dot-ring {
+    transform: scale(1.4);
+  }
+
+  .tl-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    overflow: hidden;
+  }
+
+  .tl-card:hover {
+    transform: translate(-2px,-2px);
+    box-shadow: 8px 8px 0 var(--black);
+  }
+
+  .tl-entry.open .tl-card {
+    transform: translate(-2px,-2px);
+    box-shadow: 8px 8px 0 var(--black);
+  }
+
+  .card-header {
+    padding: 13px 15px 11px;
+    border-bottom: 2.5px solid var(--black);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-header-left { flex: 1; }
+
+  .card-year {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 3px;
+  }
+
+  .card-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: var(--black);
+  }
+
+  .card-tag {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border: 2px solid var(--black);
+    border-radius: 99px;
+    white-space: nowrap;
+    color: var(--black);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card-teaser {
+    padding: 9px 15px;
+    font-size: 0.78rem;
+    color: #555;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .card-body { display: none; border-top: 2.5px solid var(--black); }
+  .tl-entry.open .card-body { display: block; }
+
+  .section-block {
+    padding: 11px 15px;
+    border-bottom: 1.5px solid #e8e6da;
+  }
+
+  .section-block:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    color: var(--white);
+  }
+
+  .label-issue    { background: var(--purple); }
+  .label-facts    { background: var(--pink); }
+  .label-decision { background: #2196a8; }
+  .label-key      { background: #1a8848; }
+
+  .section-block ul { list-style: none; padding: 0; }
+
+  .section-block ul li {
+    font-size: 0.78rem;
+    color: var(--black);
+    line-height: 1.55;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .section-block ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--purple);
+    font-size: 0.68rem;
+    top: 3px;
+  }
+
+  .card-quote {
+    margin: 0 15px 14px;
+    padding: 10px 13px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--black);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--black);
+    display: none;
+  }
+
+  .tl-entry.open .card-quote { display: block; }
+
+  .chevron {
+    width: 20px; height: 20px;
+    border: 2px solid var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 0.2s, background 0.2s;
+    background: var(--offwhite);
+    font-weight: 900;
+    user-select: none;
+  }
+
+  .tl-entry.open .chevron {
+    transform: rotate(180deg);
+    background: var(--yellow);
+  }
+
+  /* Category accent colours */
+  .cat-free-speech  .card-header { background: #EEEDFE; }
+  .cat-free-speech  .card-year   { color: var(--purple); }
+  .cat-free-speech  .card-tag    { background: #EEEDFE; }
+  .cat-free-speech  .dot-ring    { background: var(--purple); }
+
+  .cat-hate-speech  .card-header { background: #FAD0DA; }
+  .cat-hate-speech  .card-year   { color: var(--pink); }
+  .cat-hate-speech  .card-tag    { background: #FAD0DA; }
+  .cat-hate-speech  .dot-ring    { background: var(--pink); }
+
+  .cat-true-threats .card-header { background: #FFE8CC; }
+  .cat-true-threats .card-year   { color: #D4700A; }
+  .cat-true-threats .card-tag    { background: #FFE8CC; }
+  .cat-true-threats .dot-ring    { background: #F5A623; }
+
+  .cat-section-230  .card-header { background: #D4F0F5; }
+  .cat-section-230  .card-year   { color: #2196a8; }
+  .cat-section-230  .card-tag    { background: #D4F0F5; }
+  .cat-section-230  .dot-ring    { background: #2196a8; }
+
+  .cat-platforms    .card-header { background: #D8F5E5; }
+  .cat-platforms    .card-year   { color: #1a8848; }
+  .cat-platforms    .card-tag    { background: #D8F5E5; }
+  .cat-platforms    .dot-ring    { background: #4CAF75; }
+
+  .legend {
+    background: var(--yellow);
+    border-top: var(--border);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .legend-pip {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2.5px solid var(--black);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .tl-spine { left: 22px; }
+    .tl-entry { grid-template-columns: 44px 1fr; }
+    .tl-entry:nth-child(odd)  .tl-card,
+    .tl-entry:nth-child(even) .tl-card { grid-column: 2; grid-row: 1; }
+    .tl-entry:nth-child(odd)  .tl-dot,
+    .tl-entry:nth-child(even) .tl-dot  { grid-column: 1; grid-row: 1; }
+    .tl-blank { display: none; }
+    header h1 { font-size: 2.2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Free Speech Online</span>
+  <ul class="nav-links">
+    <li><a href="#">home</a></li>
+    <li><a href="#">basics of free speech</a></li>
+    <li><a href="#">speech on social media</a></li>
+    <li><a href="#">content moderation</a></li>
+    <li><a href="#">real examples</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>CASE <span>TIMELINE</span></h1>
+  <p>Every key case from the First Amendment to Section 230 — click any card to expand details.</p>
+</header>
+
+<div class="filter-wrap">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-cat="all">All Cases</button>
+  <button class="filter-btn" data-cat="free-speech">Free Speech</button>
+  <button class="filter-btn" data-cat="hate-speech">Hate Speech</button>
+  <button class="filter-btn" data-cat="true-threats">True Threats</button>
+  <button class="filter-btn" data-cat="section-230">Section 230</button>
+  <button class="filter-btn" data-cat="platforms">Platforms</button>
+  <div class="hint">Click any card to expand Issue, Facts & Decision</div>
+</div>
+
+<div class="timeline-outer">
+  <div class="tl-spine"></div>
+
+  <div class="era"><span class="era-inner">Foundation Cases</span></div>
+
+  <div class="tl-entry cat-free-speech" data-cats="free-speech">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">1942</div>
+          <div class="card-title">Chaplinsky v. New Hampshire</div>
+        </div>
+        <span class="card-tag">Free Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Established "fighting words" as a category of unprotected speech.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Was Chaplinsky's conviction a violation of his First Amendment rights?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Chaplinsky, a Jehovah's Witness, called a city marshal a "God Damned Racketeer"</li>
+            <li>Arrested and convicted under a statute barring public speech that is derisive or offensive</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>SCOTUS upheld conviction unanimously</li>
+            <li>Fighting words — speech that inflicts injury or incites immediate breach of the peace — are not protected under the First Amendment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+  <div class="tl-entry cat-free-speech" data-cats="free-speech">
+    <div class="tl-blank"></div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">1969</div>
+          <div class="card-title">Brandenburg v. Ohio</div>
+        </div>
+        <span class="card-tag">Free Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Sets the high bar for when even extreme or inflammatory speech can be punished.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Can inflammatory speech be punished?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>Only if directed to inciting imminent lawless action and likely to produce such action</li>
+            <li>Strongly protects even extreme or offensive speech</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-entry cat-free-speech" data-cats="free-speech">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">1969</div>
+          <div class="card-title">Tinker v. Des Moines</div>
+        </div>
+        <span class="card-tag">Free Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Students retain First Amendment rights inside school.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Do students have free speech rights in school?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>Yes — students don't shed their constitutional rights at the schoolhouse gate</li>
+            <li>Protects symbolic speech such as wearing armbands to protest the Vietnam War</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-quote">"Students don't shed their constitutional rights at the schoolhouse gate."</div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+  <div class="tl-entry cat-free-speech" data-cats="free-speech">
+    <div class="tl-blank"></div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">1973</div>
+          <div class="card-title">Miller v. California</div>
+        </div>
+        <span class="card-tag">Free Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Established the three-part Miller test for what counts as unprotected obscenity.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>What counts as unprotected obscene speech?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>Established the Miller test: (1) average person + community standards; (2) depicts sexual conduct in a patently offensive way; (3) lacks serious literary, artistic, political, or scientific value</li>
+            <li>Defines limits — but also protects non-obscene expression</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="era"><span class="era-inner">Symbolic Speech & Hate Speech</span></div>
+
+  <div class="tl-entry cat-hate-speech" data-cats="hate-speech free-speech">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">1989</div>
+          <div class="card-title">Texas v. Johnson</div>
+        </div>
+        <span class="card-tag">Hate Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Flag burning is protected symbolic speech under the First Amendment.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Is flag burning protected speech?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Gregory Johnson burned an American flag during a political protest at the 1984 Republican National Convention in Texas</li>
+            <li>Convicted under a Texas law banning desecration of the flag</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>Yes — flag burning is protected expressive conduct under the First Amendment</li>
+            <li>Government cannot suppress expression based on its offensive message</li>
+            <li>Established that symbolic conduct can be protected speech</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-quote">"If there is a bedrock principle underlying the First Amendment, it is that the government may not prohibit the expression of an idea simply because society finds the idea itself offensive or disagreeable."</div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+  <div class="tl-entry cat-hate-speech" data-cats="hate-speech">
+    <div class="tl-blank"></div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">1992</div>
+          <div class="card-title">R.A.V. v. City of St. Paul</div>
+        </div>
+        <span class="card-tag">Hate Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Government can't selectively ban offensive symbols without overreaching into protected speech.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Does an ordinance banning bias-motivated displays (cross-burning, swastikas) that arouse anger based on race, religion, or gender violate the First Amendment?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>RAV, a teenager, fashioned a cross from wood and burned it in the yard of a Black family across the street</li>
+            <li>St. Paul ordinance banned displays that arouse anger or resentment based on protected characteristics</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>Unanimous outcome to strike down ordinance, but with divided reasoning</li>
+            <li>Ordinance was overbroad — not limited to fighting words or true threats</li>
+            <li>Government cannot selectively restrict speech based on viewpoint, even within unprotected categories</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-quote">"Let there be no mistake about our belief that burning a cross in someone's front yard is reprehensible. But St. Paul has sufficient means at its disposal to prevent such behavior without adding the First Amendment to the fire."</div>
+    </div>
+  </div>
+
+  <div class="era"><span class="era-inner">Internet Age & Section 230</span></div>
+
+  <div class="tl-entry cat-section-230" data-cats="section-230">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">1996</div>
+          <div class="card-title">Section 230 Enacted</div>
+        </div>
+        <span class="card-tag">Section 230</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">The Communications Decency Act creates broad immunity for online platforms hosting third-party content.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-key">Key Provision</span>
+          <ul>
+            <li>"No provider or user of an interactive computer service shall be treated as the publisher or speaker of any information provided by another information content provider."</li>
+            <li>Platforms may screen out material they consider libelous or inappropriate without assuming full publisher liability — the "Good Samaritan" clause</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">3-Prong Immunity Test</span>
+          <ul>
+            <li>(1) Defendant is a provider or user of an interactive computer service</li>
+            <li>(2) Plaintiff seeks to treat them as a publisher or speaker</li>
+            <li>(3) Of information provided by another content provider</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+  <div class="tl-entry cat-true-threats" data-cats="true-threats">
+    <div class="tl-blank"></div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2003</div>
+          <div class="card-title">Virginia v. Black</div>
+        </div>
+        <span class="card-tag">True Threats</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Cross-burning with intent to intimidate is a true threat — but burning alone can't be automatic proof of intent.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Does Virginia's cross-burning statute violate the First Amendment?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Virginia statute criminalized cross-burning "with intent to intimidate the victim"</li>
+            <li>Statute also treated burning as prima facie evidence of intent</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>Divided ruling for Virginia — statute is constitutional if state can prove intent to intimidate</li>
+            <li>But burning alone cannot be prima facie evidence of intent — that portion struck down</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="era"><span class="era-inner">Social Media Era</span></div>
+
+  <div class="tl-entry cat-section-230" data-cats="section-230 platforms">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2009</div>
+          <div class="card-title">Barnes v. Yahoo!</div>
+        </div>
+        <span class="card-tag">Section 230</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Section 230 doesn't protect a platform that makes — then breaks — a specific promise to remove harmful content.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Barnes's ex created a fake Yahoo profile using her photos, directing men to contact her for sex</li>
+            <li>Yahoo failed to remove it despite repeated requests and a personal promise from a Yahoo director</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>Court found Barnes had a valid promissory estoppel claim against Yahoo</li>
+            <li>Narrow exception: Section 230 does not provide immunity when a platform breaches a specific, concrete promise made to a user</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+  <div class="tl-entry cat-hate-speech" data-cats="hate-speech">
+    <div class="tl-blank"></div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2011</div>
+          <div class="card-title">Snyder v. Phelps</div>
+        </div>
+        <span class="card-tag">Hate Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Even deeply hurtful speech on a matter of public concern is protected by the First Amendment.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Does the First Amendment protect hateful speech directed at a private individual when delivered on a matter of public concern?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Matthew Snyder's family sued Westboro Baptist Church (the Phelps family) over protests at his military funeral</li>
+            <li>A $2.9 million judgment was awarded for intentional infliction of emotional distress and other torts</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>SCOTUS reversed — the judgment abridged Phelps's First Amendment right to speech on a matter of public concern</li>
+            <li>Speech in a public space on public issues is protected even when it causes severe emotional pain</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-quote">"Speech is powerful. It can stir people to action, move them to tears of both joy and sorrow, and – as it did here – inflict great pain. On the facts before us, we cannot react to that pain by punishing the speaker. As a Nation we have chosen a different course – to protect even hurtful speech on public issues to ensure that we do not stifle public debate."</div>
+    </div>
+  </div>
+
+  <div class="tl-entry cat-true-threats" data-cats="true-threats platforms">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2015</div>
+          <div class="card-title">Elonis v. United States</div>
+        </div>
+        <span class="card-tag">True Threats</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Online threat prosecutions must prove the defendant's subjective intent to threaten.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Does threat conviction under federal law require government to prove defendant's subjective intent to threaten?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Elonis posted rap lyrics on Facebook that appeared as threats to his ex-wife, an FBI agent, and a kindergarten class</li>
+            <li>Elonis claimed they were a way to vent — convicted under the federal threat statute and served 44 months</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>SCOTUS 8-1: prosecution must prove defendant's intent to threaten — not just that words could be reasonably interpreted as threatening</li>
+            <li>But private social media companies can still remove such posts under Section 230</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+  <div class="tl-entry cat-hate-speech" data-cats="hate-speech">
+    <div class="tl-blank"></div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2017</div>
+          <div class="card-title">Matal v. Tam</div>
+        </div>
+        <span class="card-tag">Hate Speech</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Government cannot deny a trademark based on the offensiveness of the message — even in commercial contexts.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Does the Lanham Act's disparagement clause, which bars federal trademark registration of terms that may offend or disparage groups, violate the First Amendment?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Simon Tam, an Asian-American musician, applied to register his band name "The Slants" as a federal trademark, arguing he was reclaiming the term</li>
+            <li>The USPTO denied the application under the Lanham Act's disparagement clause</li>
+            <li>Lower courts split; the Federal Circuit ruled in Tam's favor, finding the clause unconstitutional</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>SCOTUS unanimously struck down the disparagement clause as viewpoint discrimination</li>
+            <li>Allowing positive speech about groups but not negative speech is unconstitutional</li>
+            <li>Government cannot restrict speech simply because it is offensive, even in commercial trademark contexts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-quote">"Speech that demeans on the basis of race, ethnicity, gender, religion, age, disability, or any other similar ground is hateful; but the proudest boast of our free speech jurisprudence is that we protect the freedom to express 'the thought that we hate.'"</div>
+    </div>
+  </div>
+
+  <div class="era"><span class="era-inner">Algorithmic Platforms & Reform</span></div>
+
+  <div class="tl-entry cat-section-230" data-cats="section-230 platforms">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2023</div>
+          <div class="card-title">Gonzalez v. Google</div>
+        </div>
+        <span class="card-tag">Section 230</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Does Section 230 protect platforms when their own algorithms recommend terrorist content? SCOTUS sidestepped the question.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Can platforms be held liable under anti-terrorism law when their algorithms recommend third-party content created by ISIS?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Family of Nohemi Gonzalez — an American college student killed in the 2015 Paris attacks — sued Google, alleging YouTube's algorithm helped ISIS recruit</li>
+            <li>Argued algorithmic recommendations = the platform's own speech, not protected by Section 230</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>SCOTUS declined to rule on the Section 230 question — decided on anti-terrorism law grounds instead</li>
+            <li>Left algorithmic liability under Section 230 as a major unresolved question in internet law</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+  <div class="tl-entry cat-true-threats" data-cats="true-threats platforms">
+    <div class="tl-blank"></div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2023</div>
+          <div class="card-title">Counterman v. Colorado</div>
+        </div>
+        <span class="card-tag">True Threats</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">First Amendment requires at least recklessness — not just objective impact — for speech to qualify as a true threat.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Does the First Amendment require proof of a defendant's subjective mental state (mens rea) for speech to qualify as a true threat?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-facts">Facts</span>
+          <ul>
+            <li>Counterman sent repeated, unsettling Facebook messages to a local musician over several years (e.g., "Was that you in the white Jeep?"), causing her to fear for her safety</li>
+            <li>Convicted under a Colorado stalking statute using an objective "reasonable person" standard — not requiring proof of his intent</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>SCOTUS 7-2 ruled for Counterman</li>
+            <li>First Amendment requires proof of at least recklessness — the speaker must have consciously disregarded that statements would be seen as threatening</li>
+            <li>Builds on Elonis: subjective mental state matters for online speech prosecutions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-entry cat-platforms" data-cats="platforms section-230">
+    <div class="tl-card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-year">2024</div>
+          <div class="card-title">Moody v. NetChoice</div>
+        </div>
+        <span class="card-tag">Platforms</span>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="card-teaser">Social media platforms' content curation — feeds, algorithms, "For You" pages — is their own constitutionally protected speech.</div>
+      <div class="card-body">
+        <div class="section-block">
+          <span class="section-label label-issue">Issue</span>
+          <ul><li>Do Florida and Texas laws forcing platforms to carry certain content violate the First Amendment?</li></ul>
+        </div>
+        <div class="section-block">
+          <span class="section-label label-decision">Decision & Reasoning</span>
+          <ul>
+            <li>SCOTUS agreed that curating and promoting personalized content represents the platforms' own protected speech</li>
+            <li>States cannot compel platforms to host speech they would otherwise remove</li>
+            <li>Created a tension: platforms claim First Amendment protection for curation, but also claim Section 230 immunity for harms caused by that same curation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="dot-ring"></div></div>
+    <div class="tl-blank"></div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-pip" style="background:var(--purple)"></div>Free Speech</div>
+  <div class="legend-item"><div class="legend-pip" style="background:var(--pink)"></div>Hate Speech</div>
+  <div class="legend-item"><div class="legend-pip" style="background:#F5A623"></div>True Threats</div>
+  <div class="legend-item"><div class="legend-pip" style="background:#2196a8"></div>Section 230</div>
+  <div class="legend-item"><div class="legend-pip" style="background:#4CAF75"></div>Platforms</div>
+</div>
+
+<script>
+function toggle(card) {
+  const entry = card.closest('.tl-entry');
+  const isOpen = entry.classList.contains('open');
+  document.querySelectorAll('.tl-entry.open').forEach(e => e.classList.remove('open'));
+  if (!isOpen) entry.classList.add('open');
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const cat = this.dataset.cat;
+    document.querySelectorAll('.tl-entry').forEach(entry => {
+      if (cat === 'all') {
+        entry.classList.remove('hidden');
+      } else {
+        const cats = (entry.dataset.cats || '').split(' ');
+        entry.classList.toggle('hidden', !cats.includes(cat));
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

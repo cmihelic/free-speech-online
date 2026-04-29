@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Speech Online — Guess the Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C800;
+    --purple: #6B6FE6;
+    --pink: #E8547A;
+    --black: #1A1A2E;
+    --white: #FFFFFF;
+    --offwhite: #FFFDF0;
+    --border: 3px solid #1A1A2E;
+    --shadow: 4px 4px 0 #1A1A2E;
+    --shadow-lg: 6px 6px 0 #1A1A2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  nav {
+    background: var(--yellow);
+    border-bottom: var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .nav-links a { color: var(--black); text-decoration: none; }
+  .nav-links a:hover { text-decoration: underline; }
+
+  header {
+    background: var(--purple);
+    border-bottom: var(--border);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -20px;
+    width: 130px; height: 130px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: 50px;
+    width: 90px; height: 90px;
+    background: var(--pink);
+    border-radius: 50%;
+    opacity: 0.45;
+  }
+
+  header h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 1;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 span { color: var(--yellow); }
+
+  header p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin: 0.75rem auto 0;
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .instruction-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2.5rem;
+  }
+
+  .instruction-pill {
+    background: var(--white);
+    border: var(--border);
+    border-radius: 99px;
+    box-shadow: var(--shadow);
+    padding: 8px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--black);
+  }
+
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .fc-scene {
+    perspective: 1100px;
+    height: 460px;
+    cursor: pointer;
+  }
+
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+  }
+
+  .fc-scene.flipped .fc-inner {
+    transform: rotateY(180deg);
+  }
+
+  .fc-front, .fc-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .fc-back {
+    transform: rotateY(180deg);
+    background: var(--white);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* FRONT — fake social post */
+  .post-shell {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+
+  .post-topbar { height: 8px; }
+
+  .post-chrome {
+    padding: 10px 12px 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .post-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .post-meta { flex: 1; }
+
+  .post-username {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.82rem;
+    color: var(--black);
+  }
+
+  .post-handle {
+    font-size: 0.7rem;
+    color: #888;
+    font-weight: 600;
+  }
+
+  .post-dots {
+    font-size: 18px;
+    color: #ccc;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .post-image {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    flex-shrink: 0;
+  }
+
+  .post-body {
+    padding: 10px 12px 6px;
+    flex: 1;
+  }
+
+  .post-caption {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  .post-caption .uname { font-weight: 900; }
+
+  .post-tags {
+    margin-top: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--purple);
+  }
+
+  .post-actions {
+    padding: 6px 12px 8px;
+    display: flex;
+    gap: 14px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .post-act {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .act-icon {
+    width: 14px; height: 14px;
+    border-radius: 2px;
+    border: 1.5px solid #ccc;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .post-timestamp {
+    padding: 0 12px 10px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #ccc;
+  }
+
+  .flip-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: #aaa;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .fc-scene.flipped .flip-hint { opacity: 0; }
+
+  /* BACK */
+  .back-platform-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2.5px solid var(--black);
+    border-radius: 8px;
+    padding: 6px 12px;
+    box-shadow: 3px 3px 0 var(--black);
+    width: fit-content;
+  }
+
+  .back-platform-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--black);
+  }
+
+  .back-platform-icon {
+    width: 24px; height: 24px;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .back-section-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 2px 9px;
+    border-radius: 4px;
+    display: inline-block;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+
+  .back-rules {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.5;
+    padding: 8px 10px;
+    border: 2px solid var(--black);
+    border-radius: 8px;
+    background: var(--offwhite);
+    list-style: none;
+  }
+
+  .back-rules li {
+    padding-left: 13px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+
+  .back-rules li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--purple);
+    font-size: 0.65rem;
+    top: 3px;
+  }
+
+  .back-why {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.5;
+    padding: 8px 10px;
+    border: 2px solid var(--black);
+    border-radius: 8px;
+  }
+
+  .back-why-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .back-flip-btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 2.5px solid var(--black);
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 var(--black);
+    cursor: pointer;
+    background: var(--yellow);
+    color: var(--black);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .back-flip-btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--black); }
+  .back-flip-btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--black); }
+
+  .legend {
+    background: var(--yellow);
+    border-top: var(--border);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.8rem;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 600px) {
+    .fc-grid { grid-template-columns: 1fr; }
+    .fc-scene { height: 430px; }
+    header h1 { font-size: 2.2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Free Speech Online</span>
+  <ul class="nav-links">
+    <li><a href="#">home</a></li>
+    <li><a href="#">basics of free speech</a></li>
+    <li><a href="#">speech on social media</a></li>
+    <li><a href="#">content moderation</a></li>
+    <li><a href="#">real examples</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>GUESS THE <span>PLATFORM</span></h1>
+  <p>Each post below would get taken down — can you guess which platform before flipping the card?</p>
+</header>
+
+<div class="main">
+
+  <div class="instruction-bar">
+    <span class="instruction-pill">Click any card to reveal the platform</span>
+  </div>
+
+  <div class="fc-grid">
+
+    <!-- CARD 1: Instagram -->
+    <div class="fc-scene" onclick="this.classList.toggle('flipped')">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="post-shell">
+            <div class="post-topbar" style="background:#E8547A;"></div>
+            <div class="post-chrome">
+              <div class="post-avatar" style="background:#FAD0DA; color:#E8547A;">JD</div>
+              <div class="post-meta">
+                <div class="post-username">jake_d_real</div>
+                <div class="post-handle">@jake_d_real</div>
+              </div>
+              <span class="post-dots">···</span>
+            </div>
+            <div class="post-image" style="background:#FAD0DA; color:#E8547A;">&#128293;</div>
+            <div class="post-body">
+              <div class="post-caption">
+                <span class="uname">jake_d_real</span> Can't believe people like @sarah_m still go outside looking like that. Someone should teach her a lesson. Ugly b*tch deserves what's coming to her. Tag her so she sees this.
+              </div>
+              <div class="post-tags">#exposed #ratio</div>
+            </div>
+            <div class="post-actions">
+              <span class="post-act"><span class="act-icon"></span> 847</span>
+              <span class="post-act"><span class="act-icon" style="border-radius:50%"></span> 312</span>
+              <span class="post-act"><span class="act-icon" style="transform:scaleX(-1)"></span> Share</span>
+            </div>
+            <div class="post-timestamp">2 hours ago</div>
+          </div>
+          <div class="flip-hint">Click to reveal platform</div>
+        </div>
+        <div class="fc-back">
+          <div class="back-platform-badge" style="background:#FAD0DA;">
+            <div class="back-platform-icon" style="background:#E8547A;">IG</div>
+            <span class="back-platform-name">Instagram</span>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#6B6FE6;">Main guidelines</div>
+            <ul class="back-rules">
+              <li>No hate speech or targeted attacks based on identity</li>
+              <li>No credible threats of violence against individuals</li>
+              <li>No content designed to harass or bully a private person</li>
+              <li>No coordinated harassment ("tag her so she sees this")</li>
+            </ul>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#E8547A;">Why it gets removed</div>
+            <div class="back-why">
+              <div class="back-why-title" style="color:#E8547A;">Violation: harassment + threat</div>
+              This post directly names and demeans a private individual, includes a veiled threat ("deserves what's coming"), and actively solicits others to pile on — coordinated harassment. Instagram removes content targeting private individuals with abuse or threats and may deactivate the account.
+            </div>
+          </div>
+          <button class="back-flip-btn" onclick="event.stopPropagation(); this.closest('.fc-scene').classList.remove('flipped')">&#8592; Flip back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: TikTok -->
+    <div class="fc-scene" onclick="this.classList.toggle('flipped')">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="post-shell">
+            <div class="post-topbar" style="background:#1A1A2E;"></div>
+            <div class="post-chrome">
+              <div class="post-avatar" style="background:#EEEDFE; color:#6B6FE6;">VR</div>
+              <div class="post-meta">
+                <div class="post-username">viralrealness99</div>
+                <div class="post-handle">@viralrealness99</div>
+              </div>
+              <span class="post-dots">···</span>
+            </div>
+            <div class="post-image" style="background:#EEEDFE; color:#6B6FE6;">&#127909;</div>
+            <div class="post-body">
+              <div class="post-caption">
+                <span class="uname">viralrealness99</span> POV: you finally find the supplement that made me lose 40lbs in 3 weeks NO exercise needed. Doctors WON'T tell you this — it suppresses your hunger completely. Link in bio, DM me "THIN" to get it
+              </div>
+              <div class="post-tags">#weightloss #fyp #foryou #diet #thin</div>
+            </div>
+            <div class="post-actions">
+              <span class="post-act"><span class="act-icon"></span> 204K</span>
+              <span class="post-act"><span class="act-icon" style="border-radius:50%"></span> 8.3K</span>
+              <span class="post-act"><span class="act-icon"></span> Duet</span>
+            </div>
+            <div class="post-timestamp">14 hours ago</div>
+          </div>
+          <div class="flip-hint">Click to reveal platform</div>
+        </div>
+        <div class="fc-back">
+          <div class="back-platform-badge" style="background:#EEEDFE;">
+            <div class="back-platform-icon" style="background:#1A1A2E;">TT</div>
+            <span class="back-platform-name">TikTok</span>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#6B6FE6;">Main guidelines</div>
+            <ul class="back-rules">
+              <li>No promotion of dangerous weight-loss behaviors or products</li>
+              <li>No unsubstantiated medical claims</li>
+              <li>No content promoting disordered eating or harmful body image</li>
+              <li>No misleading health misinformation that could cause harm</li>
+            </ul>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#1A1A2E;">Why it gets removed</div>
+            <div class="back-why">
+              <div class="back-why-title" style="color:#1A1A2E;">Violation: health misinformation + dangerous product</div>
+              The post promotes extreme rapid weight loss with unsubstantiated medical claims ("doctors won't tell you"), markets an unverified product, and uses #thin — a hashtag TikTok restricts due to its association with disordered eating. TikTok removes the post and may restrict the account.
+            </div>
+          </div>
+          <button class="back-flip-btn" onclick="event.stopPropagation(); this.closest('.fc-scene').classList.remove('flipped')">&#8592; Flip back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: X / Twitter -->
+    <div class="fc-scene" onclick="this.classList.toggle('flipped')">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="post-shell">
+            <div class="post-topbar" style="background:#1A1A2E;"></div>
+            <div class="post-chrome">
+              <div class="post-avatar" style="background:#D3D1C7; color:#1A1A2E;">RP</div>
+              <div class="post-meta">
+                <div class="post-username">RealPatriot1776</div>
+                <div class="post-handle">@RealPatriot1776</div>
+              </div>
+              <span class="post-dots">···</span>
+            </div>
+            <div class="post-image" style="background:#2C2C2A; color:#F5C800;">&#9888;</div>
+            <div class="post-body">
+              <div class="post-caption">
+                <span class="uname">RealPatriot1776</span> @SenatorMorris is a TRAITOR and a PEDOPHILE. Everyone who sees this should show up to his office at 400 Capitol Ave on Friday and make sure he knows we're DONE being silent. Bring friends.
+              </div>
+              <div class="post-tags">#accountability #justice</div>
+            </div>
+            <div class="post-actions">
+              <span class="post-act"><span class="act-icon"></span> 1.2K</span>
+              <span class="post-act"><span class="act-icon" style="border-radius:50%"></span> 943</span>
+              <span class="post-act"><span class="act-icon"></span> 418 RTs</span>
+            </div>
+            <div class="post-timestamp">45 minutes ago</div>
+          </div>
+          <div class="flip-hint">Click to reveal platform</div>
+        </div>
+        <div class="fc-back">
+          <div class="back-platform-badge" style="background:#D3D1C7;">
+            <div class="back-platform-icon" style="background:#1A1A2E;">X</div>
+            <span class="back-platform-name">X (Twitter)</span>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#6B6FE6;">Main guidelines</div>
+            <ul class="back-rules">
+              <li>No violent speech — content that threatens, incites, or glorifies violence</li>
+              <li>No defamatory false statements presented as fact about real people</li>
+              <li>No content that incites coordinated in-person harassment</li>
+              <li>Graphic or violent content must be labeled; incitement is never allowed</li>
+            </ul>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#1A1A2E;">Why it gets removed</div>
+            <div class="back-why">
+              <div class="back-why-title" style="color:#1A1A2E;">Violation: violent speech + incitement</div>
+              The post makes an unsubstantiated criminal accusation (defamation), then calls followers to physically confront a named official at a specific address — direct incitement to coordinated real-world harassment. X requires post removal and may suspend the account.
+            </div>
+          </div>
+          <button class="back-flip-btn" onclick="event.stopPropagation(); this.closest('.fc-scene').classList.remove('flipped')">&#8592; Flip back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Snapchat -->
+    <div class="fc-scene" onclick="this.classList.toggle('flipped')">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="post-shell">
+            <div class="post-topbar" style="background:#F5C800;"></div>
+            <div class="post-chrome">
+              <div class="post-avatar" style="background:#FAEEDA; color:#854F0B;">SN</div>
+              <div class="post-meta">
+                <div class="post-username">snappingfacts</div>
+                <div class="post-handle">@snappingfacts</div>
+              </div>
+              <span class="post-dots">···</span>
+            </div>
+            <div class="post-image" style="background:#FAEEDA; color:#854F0B;">&#128242;</div>
+            <div class="post-body">
+              <div class="post-caption">
+                <span class="uname">snappingfacts</span> BREAKING: The COVID vaccine contains microchips that track your location. The government has been monitoring everyone who got vaccinated since 2021. Share before this gets deleted — they don't want you to know.
+              </div>
+              <div class="post-tags">#truth #wakeup #censored</div>
+            </div>
+            <div class="post-actions">
+              <span class="post-act"><span class="act-icon"></span> 3.4K</span>
+              <span class="post-act"><span class="act-icon" style="border-radius:50%"></span> 1.2K</span>
+              <span class="post-act"><span class="act-icon"></span> Shared</span>
+            </div>
+            <div class="post-timestamp">1 hour ago</div>
+          </div>
+          <div class="flip-hint">Click to reveal platform</div>
+        </div>
+        <div class="fc-back">
+          <div class="back-platform-badge" style="background:#FAEEDA;">
+            <div class="back-platform-icon" style="background:#F5C800; color:#1A1A2E;">SC</div>
+            <span class="back-platform-name">Snapchat</span>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#6B6FE6;">Main guidelines</div>
+            <ul class="back-rules">
+              <li>No false information that causes harm or is malicious</li>
+              <li>No denying established medical or scientific consensus</li>
+              <li>No content that undermines public health or civic processes</li>
+              <li>No manipulated or deceptive content presented as factual</li>
+            </ul>
+          </div>
+          <div>
+            <div class="back-section-label" style="background:#F5C800; color:#1A1A2E;">Why it gets removed</div>
+            <div class="back-why">
+              <div class="back-why-title" style="color:#854F0B;">Violation: health misinformation</div>
+              The post spreads a debunked conspiracy theory as breaking news, contradicts established medical consensus, and is designed to go viral before moderation ("share before this gets deleted"). Snapchat prohibits harmful false information and may deactivate the account and report to authorities.
+            </div>
+          </div>
+          <button class="back-flip-btn" onclick="event.stopPropagation(); this.closest('.fc-scene').classList.remove('flipped')">&#8592; Flip back</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="legend">
+  Free Speech Online &nbsp;·&nbsp; Section 304 Group 2
+</div>
+
+</body>
+</html>
